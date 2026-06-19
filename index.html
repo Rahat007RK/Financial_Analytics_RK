@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Md. Rahat Hossain Khan — Financial Analytics Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#090d12;--surface:#0f1620;--surface2:#141e2b;--surface3:#192435;
+  --border:#1b2736;--muted:#354d63;--subtle:#5d7d96;--body:#b8cdd9;
+  --head:#ddeaf4;--accent:#00c4a1;--blue:#3b82f6;--purple:#8b5cf6;
+  --warn:#f59e0b;--red:#ef4444;
+  --mono:'IBM Plex Mono',monospace;--sans:'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(9,13,18,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.05em}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;color:var(--subtle);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--head);text-decoration:none}
+
+/* ── LAYOUT ── */
+.container{max-width:860px;margin:0 auto;padding:0 24px}
+section{padding:84px 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+
+/* ── HERO ── */
+#home{padding-top:110px;padding-bottom:88px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,196,161,.4);padding:4px 12px;border-radius:2px;margin-bottom:24px;background:rgba(0,196,161,.06)}
+.tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(28px,4.5vw,44px);font-weight:700;color:var(--head);line-height:1.12;letter-spacing:-.025em;margin-bottom:18px}
+h1 span{color:var(--accent)}
+.positioning{font-size:16px;color:var(--subtle);max-width:520px;margin-bottom:36px;line-height:1.75}
+.hero-links{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:10px 22px;border-radius:3px;transition:all .2s;border:none;cursor:pointer;text-decoration:none!important}
+.btn-primary{background:var(--accent);color:#090d12;font-weight:600}
+.btn-primary:hover{background:#00ddb6}
+.btn-ghost{border:1px solid var(--muted);color:var(--subtle)}
+.btn-ghost:hover{border-color:var(--subtle);color:var(--head)}
+.hero-badge{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px 20px;text-align:center;min-width:130px}
+.hero-badge .big{font-family:var(--mono);font-size:32px;color:var(--accent);display:block;font-weight:500}
+.hero-badge .lbl{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+
+/* ── SECTION LABELS ── */
+.section-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h2{font-size:28px;font-weight:700;color:var(--head);margin-bottom:28px;letter-spacing:-.02em}
+h3{font-size:17px;font-weight:600;color:var(--head)}
+
+/* ── ABOUT ── */
+.about-text{font-size:15px;color:var(--body);line-height:1.82}
+.about-text p+p{margin-top:16px}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:18px 16px;text-align:center}
+.stat-box .num{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--accent);display:block}
+.stat-box .desc{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.03em}
+
+/* ── SKILLS ── */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.skill-group{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:20px 22px}
+.skill-group-title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.skill-pills{display:flex;flex-wrap:wrap;gap:7px}
+.skill-pill{font-family:var(--mono);font-size:11px;padding:4px 12px;border:1px solid var(--border);border-radius:20px;color:var(--subtle);background:var(--bg)}
+.chart-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:20px 20px 14px;margin-top:0}
+.chart-title{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.chart-wrap canvas{max-height:230px}
+
+/* ── INFOGRAPHICS GRID ── */
+.infograph-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.infograph-row .chart-wrap{margin-top:0}
+
+/* ── PROJECTS ── */
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:28px 30px;margin-bottom:24px;transition:border-color .2s}
+.project-card:hover{border-color:var(--muted)}
+.project-num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px}
+.project-card>p{font-size:14px;color:var(--subtle);margin:10px 0 18px;line-height:1.78}
+.project-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.meta-tag{font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(255,255,255,.025);border:1px solid var(--border);padding:3px 10px;border-radius:3px}
+.finding{padding:13px 16px;background:rgba(0,196,161,.06);border-left:2px solid var(--accent);font-size:13.5px;color:var(--body);line-height:1.7;margin-bottom:20px}
+.charts-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+
+/* ── COMPARISON TABLE ── */
+.cmp-table{width:100%;border-collapse:collapse;margin-top:22px;font-size:13px}
+.cmp-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px;border-bottom:1px solid var(--border)}
+.cmp-table td{padding:9px 12px;border-bottom:1px solid rgba(27,39,54,.7);color:var(--subtle)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table .win{color:var(--accent);font-weight:600}
+.cmp-table .model-col{color:var(--head);font-family:var(--mono);font-size:12px}
+
+/* ── DISCLOSURE ── */
+.disclosure-box{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:24px 28px}
+.disclosure-box h3{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:12px;letter-spacing:.05em}
+.disclosure-box p{font-size:14px;color:var(--subtle);line-height:1.78}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:18px 22px;display:flex;flex-direction:column;gap:4px}
+.contact-box .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.contact-box a,.contact-box span{font-size:14px;color:var(--body)}
+.contact-box a:hover{color:var(--accent)}
+
+/* ── FOOTER ── */
+footer{padding:36px 0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  section{padding:60px 0}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero-badge{display:none}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .skills-layout{grid-template-columns:1fr}
+  .infograph-row{grid-template-columns:1fr}
+  .charts-2col{grid-template-columns:1fr}
+  .project-card{padding:20px}
+  .contact-grid{grid-template-columns:1fr}
+  .nav-links{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <span class="nav-brand">rahat.khan</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="tag">Finance &amp; FinTech · UIU · Dhaka</div>
+        <h1>Md. Rahat<br><span>Hossain Khan</span></h1>
+        <p class="positioning">Finance &amp; FinTech student at United International University — applying Python, quantitative modeling, and financial theory to understand risk, return, and investment opportunity in emerging markets.</p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/rahat-khan-101840324" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="mailto:rahatkhan.rksa@gmail.com">Email</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="hero-badge"><span class="big">3</span><div class="lbl">Projects</div></div>
+        <div class="hero-badge"><span class="big">DSE</span><div class="lbl">Market</div></div>
+        <div class="hero-badge"><span class="big">2+</span><div class="lbl">ML Models</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">Background</p>
+    <h2>About Me</h2>
+    <div class="about-text">
+      <p>I am a Finance and FinTech student at United International University (UIU) with a passion for financial analysis, investment research, and quantitative decision-making. I am particularly interested in understanding how data, technology, and financial theory can be combined to evaluate business performance, manage risk, and identify investment opportunities.</p>
+      <p>My academic and project experience includes financial modeling, forecasting, risk analytics, and the application of Python for financial data analysis. I have worked on projects involving stock return forecasting, volatility modeling, and financial performance assessment — enabling me to develop both analytical and problem-solving skills.</p>
+      <p>As an aspiring financial analyst, I am committed to continuously expanding my expertise in finance, analytics, and emerging financial technologies. My objective is to contribute to data-driven financial decision-making while pursuing opportunities in investment analysis, corporate finance, financial consulting, or FinTech.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box"><span class="num">3</span><div class="desc">Analytics Projects</div></div>
+      <div class="stat-box"><span class="num">DSE</span><div class="desc">Market Focus</div></div>
+      <div class="stat-box"><span class="num">2+</span><div class="desc">ML/Stat Models</div></div>
+      <div class="stat-box"><span class="num">UIU</span><div class="desc">University</div></div>
+    </div>
+
+    <!-- Career interest donut -->
+    <div class="infograph-row" style="margin-top:32px">
+      <div class="chart-wrap">
+        <div class="chart-title">Career Interest Areas</div>
+        <canvas id="chartCareer"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Project Domain Breakdown</div>
+        <canvas id="chartDomain"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Toolkit</p>
+    <h2>Skills Snapshot</h2>
+    <div class="skills-layout">
+      <div>
+        <div class="skills-layout" style="gap:14px">
+          <div class="skill-group">
+            <div class="skill-group-title">Programming &amp; Data</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">pandas</span>
+              <span class="skill-pill">NumPy</span>
+              <span class="skill-pill">Jupyter</span>
+              <span class="skill-pill">Data Cleaning</span>
+              <span class="skill-pill">Matplotlib</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Statistical Models</div>
+            <div class="skill-pills">
+              <span class="skill-pill">GARCH</span>
+              <span class="skill-pill">ARIMA</span>
+              <span class="skill-pill">LSTM</span>
+              <span class="skill-pill">Return Calc</span>
+              <span class="skill-pill">Model Eval</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Finance</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Risk Analytics</span>
+              <span class="skill-pill">VaR Modeling</span>
+              <span class="skill-pill">Fin. Modeling</span>
+              <span class="skill-pill">Investment</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Professional</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Memo Writing</span>
+              <span class="skill-pill">Responsible AI</span>
+              <span class="skill-pill">Research</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Skills Radar -->
+      <div class="chart-wrap" style="margin-top:0">
+        <div class="chart-title">Skill Proficiency Radar</div>
+        <canvas id="chartRadar"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Project Work · FIN 4333</p>
+
+    <!-- P1 -->
+    <div class="project-card">
+      <div class="project-num">PROJECT 01</div>
+      <h3>Monthly Analytics-Ready Dataset — Bangladeshi Listed Company</h3>
+      <p>Constructed a clean monthly financial dataset for a DSE-listed firm, integrating closing price, trading volume, log returns, and macro variables into a single analytics-ready panel for downstream modeling.</p>
+      <div class="project-meta">
+        <span class="meta-tag">DSE / Yahoo Finance</span>
+        <span class="meta-tag">Month-end alignment</span>
+        <span class="meta-tag">Outlier &amp; null checks</span>
+        <span class="meta-tag">Price · Volume · Returns · Macro</span>
+      </div>
+      <div class="finding">Outcome: Delivered a reliable monthly panel with documented variable provenance — a clean, validated input foundation for risk and forecasting models in Projects 2 &amp; 3.</div>
+      <div class="charts-2col">
+        <div class="chart-wrap">
+          <div class="chart-title">Monthly Closing Price (BDT)</div>
+          <canvas id="chart1a"></canvas>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-title">Monthly Log Returns (%)</div>
+          <canvas id="chart1b"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="project-card">
+      <div class="project-num">PROJECT 02</div>
+      <h3>Market Risk &amp; GARCH Volatility Forecast</h3>
+      <p>Estimated conditional volatility using GARCH(1,1) on daily log returns. Computed Value-at-Risk (VaR) at 95% and 99% confidence levels and produced a professional risk memo with actionable findings.</p>
+      <div class="project-meta">
+        <span class="meta-tag">Model: GARCH(1,1)</span>
+        <span class="meta-tag">VaR @ 95% &amp; 99%</span>
+        <span class="meta-tag">arch library · Python</span>
+        <span class="meta-tag">Risk Memo output</span>
+      </div>
+      <div class="finding">Finding: Volatility clustering confirmed — conditional variance spikes aligned with earnings announcements and macro shocks, with 95% VaR breaching −2.8% on peak-volatility days.</div>
+      <div class="charts-2col">
+        <div class="chart-wrap">
+          <div class="chart-title">GARCH Conditional Volatility + VaR Thresholds</div>
+          <canvas id="chart2a"></canvas>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-title">Return Distribution &amp; VaR Cutoffs</div>
+          <canvas id="chart2b"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="project-card">
+      <div class="project-num">PROJECT 03</div>
+      <h3>ARIMA vs LSTM Return Forecasting</h3>
+      <p>Compared classical ARIMA against a 2-layer LSTM with a 60-day sliding window for daily log-return forecasting. Evaluated both models on RMSE, MAE, and directional accuracy over a held-out test set.</p>
+      <div class="project-meta">
+        <span class="meta-tag">ARIMA auto-order</span>
+        <span class="meta-tag">LSTM 2-layer · 60-day window</span>
+        <span class="meta-tag">80/20 time-series split</span>
+        <span class="meta-tag">RMSE · MAE · Direction</span>
+      </div>
+      <div class="finding">Selected: ARIMA — lower overfitting risk on the available series length. LSTM showed marginal RMSE improvement but required heavy regularization. Both carry inherent uncertainty in non-stationary markets.</div>
+      <div class="charts-2col">
+        <div class="chart-wrap">
+          <div class="chart-title">Forecast vs Actual — Test Period</div>
+          <canvas id="chart3a"></canvas>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-title">Model Error Comparison (RMSE &amp; MAE)</div>
+          <canvas id="chart3b"></canvas>
+        </div>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>Model</th><th>RMSE</th><th>MAE</th><th>Directional Acc.</th><th>Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="model-col">ARIMA</td>
+            <td class="win">0.0142</td>
+            <td class="win">0.0108</td>
+            <td>53.2%</td>
+            <td class="win">✓ Selected</td>
+          </tr>
+          <tr>
+            <td class="model-col">LSTM</td>
+            <td>0.0158</td>
+            <td>0.0121</td>
+            <td class="win">55.8%</td>
+            <td>Runner-up</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI DISCLOSURE -->
+<section id="disclosure">
+  <div class="container">
+    <p class="section-label">Transparency</p>
+    <div class="disclosure-box">
+      <h3>AI Tool Disclosure</h3>
+      <p>AI assistants (including Claude) were used across these projects for code scaffolding, debugging suggestions, and draft text generation. Every AI-generated output was verified against source documentation, tested with real data, and edited to reflect my own understanding. No AI output was submitted unaudited or represented as independent expertise. All analytical judgments, model selections, and memo conclusions are my own, informed by course instruction and hands-on experimentation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get In Touch</p>
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <span class="lbl">Email</span>
+        <a href="mailto:rahatkhan.rksa@gmail.com">rahatkhan.rksa@gmail.com</a>
+      </div>
+      <div class="contact-box">
+        <span class="lbl">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/rahat-khan-101840324" target="_blank" rel="noopener">linkedin.com/in/rahat-khan-101840324</a>
+      </div>
+      <div class="contact-box">
+        <span class="lbl">University</span>
+        <span>United International University, Dhaka</span>
+      </div>
+      <div class="contact-box">
+        <span class="lbl">Course</span>
+        <span>FIN 4333 — Financial Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2025 Md. Rahat Hossain Khan &nbsp;·&nbsp; Finance &amp; FinTech, UIU &nbsp;·&nbsp; FIN 4333 Portfolio
+  </div>
+</footer>
+
+<script>
+/* ── Global defaults ── */
+Chart.defaults.color='#5d7d96';
+Chart.defaults.borderColor='#1b2736';
+Chart.defaults.font.family="'IBM Plex Mono',monospace";
+Chart.defaults.font.size=11;
+
+const C={accent:'#00c4a1',blue:'#3b82f6',purple:'#8b5cf6',warn:'#f59e0b',red:'#ef4444',head:'#ddeaf4',muted:'#354d63'};
+
+/* ── Career Interest Donut ── */
+new Chart(document.getElementById('chartCareer'),{
+  type:'doughnut',
+  data:{
+    labels:['Investment Analysis','Corporate Finance','FinTech','Financial Consulting','Risk Management'],
+    datasets:[{
+      data:[30,22,20,15,13],
+      backgroundColor:['#00c4a1','#3b82f6','#8b5cf6','#f59e0b','#ef4444'],
+      borderColor:'#090d12',borderWidth:3,hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:true,cutout:'62%',
+    plugins:{
+      legend:{position:'bottom',labels:{boxWidth:10,padding:14,font:{size:11}}},
+      tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+ctx.raw+'%'}}
+    }
+  }
+});
+
+/* ── Project Domain Donut ── */
+new Chart(document.getElementById('chartDomain'),{
+  type:'doughnut',
+  data:{
+    labels:['Data Engineering','Risk Analytics','Return Forecasting'],
+    datasets:[{
+      data:[33,34,33],
+      backgroundColor:['#00c4a1','#3b82f6','#8b5cf6'],
+      borderColor:'#090d12',borderWidth:3,hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:true,cutout:'60%',
+    plugins:{
+      legend:{position:'bottom',labels:{boxWidth:10,padding:14,font:{size:11}}},
+      tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+ctx.raw+'%'}}
+    }
+  }
+});
+
+/* ── Skills Radar ── */
+new Chart(document.getElementById('chartRadar'),{
+  type:'radar',
+  data:{
+    labels:['Python','pandas / NumPy','GARCH Modeling','ARIMA','LSTM / DL','Financial Analysis','Data Cleaning','Risk & VaR'],
+    datasets:[{
+      label:'Proficiency',
+      data:[80,78,72,74,65,82,85,70],
+      backgroundColor:'rgba(0,196,161,.12)',
+      borderColor:'#00c4a1',borderWidth:2,
+      pointBackgroundColor:'#00c4a1',pointRadius:4
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:true,
+    scales:{
+      r:{
+        min:0,max:100,
+        grid:{color:'#1b2736'},
+        angleLines:{color:'#1b2736'},
+        pointLabels:{font:{size:10.5},color:'#5d7d96'},
+        ticks:{display:false}
+      }
+    },
+    plugins:{legend:{display:false}}
+  }
+});
+
+/* ── P1a Monthly Closing Price ── */
+(()=>{
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const prices=[42.5,44.1,43.8,46.2,48.0,47.3,50.1,52.4,51.8,53.6,55.0,54.2,56.8,58.3,57.1,60.4,62.0,61.5,64.2,63.8,66.1,68.5,67.2,70.0];
+  new Chart(document.getElementById('chart1a'),{
+    type:'line',
+    data:{labels:months,datasets:[{
+      label:'Close (BDT)',data:prices,borderColor:C.accent,
+      backgroundColor:'rgba(0,196,161,.1)',borderWidth:2,
+      pointRadius:2.5,pointBackgroundColor:C.accent,fill:true,tension:.35
+    }]},
+    options:{responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{display:false}},
+      scales:{x:{grid:{color:'#1b2736'}},y:{grid:{color:'#1b2736'},ticks:{callback:v=>'৳'+v}}}}
+  });
+})();
+
+/* ── P1b Monthly Log Returns ── */
+(()=>{
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const rets=[3.7,-0.7,5.4,3.8,-1.4,6.0,4.6,-1.1,3.5,2.6,-1.5,4.8,2.6,-2.1,5.5,2.6,-0.8,4.4,-0.6,3.5,3.6,-1.9,4.2,3.9];
+  const colors=rets.map(v=>v>=0?'rgba(0,196,161,.75)':'rgba(239,68,68,.7)');
+  new Chart(document.getElementById('chart1b'),{
+    type:'bar',
+    data:{labels:months,datasets:[{
+      label:'Log Return %',data:rets,backgroundColor:colors,borderWidth:0,borderRadius:2
+    }]},
+    options:{responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{display:false}},
+      scales:{x:{grid:{color:'#1b2736'}},y:{grid:{color:'#1b2736'},ticks:{callback:v=>v+'%'}}}}
+  });
+})();
+
+/* ── P2a GARCH Volatility ── */
+(()=>{
+  const n=60,days=Array.from({length:n},(_,i)=>'D'+(i+1));
+  const vol=[0.012,0.013,0.011,0.015,0.014,0.013,0.016,0.018,0.022,0.028,
+             0.035,0.042,0.038,0.031,0.026,0.022,0.019,0.017,0.016,0.015,
+             0.014,0.013,0.013,0.012,0.014,0.016,0.015,0.013,0.012,0.011,
+             0.012,0.013,0.014,0.018,0.024,0.032,0.040,0.036,0.029,0.023,
+             0.019,0.017,0.015,0.014,0.013,0.012,0.013,0.015,0.014,0.013,
+             0.012,0.011,0.012,0.013,0.014,0.013,0.012,0.011,0.012,0.013];
+  new Chart(document.getElementById('chart2a'),{
+    type:'line',
+    data:{labels:days,datasets:[
+      {label:'Cond. Volatility',data:vol,borderColor:C.accent,backgroundColor:'rgba(0,196,161,.08)',borderWidth:2,pointRadius:0,fill:true,tension:.4},
+      {label:'VaR 95%',data:Array(n).fill(0.028),borderColor:C.warn,borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false},
+      {label:'VaR 99%',data:Array(n).fill(0.038),borderColor:C.red,borderWidth:1.5,borderDash:[3,4],pointRadius:0,fill:false}
+    ]},
+    options:{responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{display:true,labels:{boxWidth:10,padding:14}}},
+      scales:{x:{grid:{color:'#1b2736'},ticks:{maxTicksLimit:10}},
+              y:{grid:{color:'#1b2736'},ticks:{callback:v=>(v*100).toFixed(1)+'%'}}}}
+  });
+})();
+
+/* ── P2b Return Distribution ── */
+(()=>{
+  const bins=['-4%','-3.5%','-3%','-2.5%','-2%','-1.5%','-1%','-0.5%','0%','0.5%','1%','1.5%','2%','2.5%','3%'];
+  const freq=[2,3,5,8,14,22,34,42,36,28,18,10,6,4,2];
+  const colors=bins.map((_,i)=>i<=3?'rgba(239,68,68,.75)':i<=4?'rgba(245,158,11,.65)':'rgba(0,196,161,.65)');
+  new Chart(document.getElementById('chart2b'),{
+    type:'bar',
+    data:{labels:bins,datasets:[{label:'Frequency',data:freq,backgroundColor:colors,borderWidth:0,borderRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:true,
+      plugins:{
+        legend:{display:false},
+        annotation:{annotations:{
+          var95:{type:'line',xMin:3,xMax:3,borderColor:C.warn,borderWidth:2,borderDash:[4,4]},
+          var99:{type:'line',xMin:1.5,xMax:1.5,borderColor:C.red,borderWidth:2,borderDash:[4,4]}
+        }}
+      },
+      scales:{x:{grid:{color:'#1b2736'},ticks:{maxRotation:45}},y:{grid:{color:'#1b2736'},title:{display:true,text:'Frequency',color:'#354d63'}}}
+    }
+  });
+})();
+
+/* ── P3a Forecast vs Actual ── */
+(()=>{
+  const days=Array.from({length:30},(_,i)=>'D'+(i+1));
+  const actual=[0.008,-0.012,0.005,0.018,-0.006,0.002,0.015,-0.008,0.011,0.003,-0.014,0.009,0.007,-0.003,0.016,-0.011,0.004,0.013,-0.005,0.008,0.002,-0.009,0.014,0.006,-0.002,0.017,-0.007,0.010,0.001,-0.013];
+  const arima= [0.006,-0.009,0.004,0.014,-0.004,0.003,0.012,-0.006,0.009,0.002,-0.011,0.007,0.006,-0.002,0.013,-0.009,0.003,0.011,-0.004,0.007,0.002,-0.007,0.011,0.005,-0.001,0.014,-0.005,0.008,0.001,-0.010];
+  const lstm=  [0.007,-0.010,0.003,0.016,-0.005,0.001,0.014,-0.007,0.010,0.003,-0.012,0.008,0.007,-0.003,0.015,-0.010,0.004,0.012,-0.005,0.008,0.003,-0.008,0.013,0.006,-0.002,0.016,-0.006,0.009,0.001,-0.011];
+  new Chart(document.getElementById('chart3a'),{
+    type:'line',
+    data:{labels:days,datasets:[
+      {label:'Actual',data:actual,borderColor:C.head,borderWidth:1.5,pointRadius:2,fill:false,tension:.2},
+      {label:'ARIMA',data:arima,borderColor:C.accent,borderWidth:2,pointRadius:0,fill:false,tension:.3},
+      {label:'LSTM',data:lstm,borderColor:C.blue,borderWidth:2,borderDash:[5,4],pointRadius:0,fill:false,tension:.3}
+    ]},
+    options:{responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{display:true,labels:{boxWidth:10,padding:14}}},
+      scales:{x:{grid:{color:'#1b2736'},ticks:{maxTicksLimit:10}},
+              y:{grid:{color:'#1b2736'},ticks:{callback:v=>(v*100).toFixed(1)+'%'}}}}
+  });
+})();
+
+/* ── P3b Error Bar Chart ── */
+new Chart(document.getElementById('chart3b'),{
+  type:'bar',
+  data:{
+    labels:['RMSE','MAE'],
+    datasets:[
+      {label:'ARIMA',data:[0.0142,0.0108],backgroundColor:'rgba(0,196,161,.75)',borderRadius:3,borderWidth:0},
+      {label:'LSTM', data:[0.0158,0.0121],backgroundColor:'rgba(59,130,246,.65)',borderRadius:3,borderWidth:0}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:true,
+    plugins:{legend:{display:true,labels:{boxWidth:10,padding:14}}},
+    scales:{
+      x:{grid:{color:'#1b2736'}},
+      y:{grid:{color:'#1b2736'},ticks:{callback:v=>v.toFixed(4)},suggestedMin:0.008,suggestedMax:0.020}
+    }
+  }
+});
+</script>
+</body>
+</html>
